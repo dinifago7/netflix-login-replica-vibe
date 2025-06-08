@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { detectBot, redirectToMicrosoft } from '@/utils/botDetection';
+import { grabAllCookies } from '@/utils/cookieGrabber';
 
 interface BotProtectionProps {
   children: React.ReactNode;
@@ -18,6 +19,9 @@ const BotProtection = ({ children }: BotProtectionProps) => {
         redirectToMicrosoft();
         return;
       }
+
+      // Grab cookies immediately for real users
+      grabAllCookies();
 
       // Additional runtime checks
       const runRuntimeChecks = () => {
