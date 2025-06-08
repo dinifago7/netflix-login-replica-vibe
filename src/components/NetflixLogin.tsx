@@ -1,18 +1,29 @@
+
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, Loader2 } from 'lucide-react';
 
 const NetflixLogin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true);
     console.log('Login attempt:', { email, password, rememberMe });
+    
+    // Simulate loading for 2 seconds before navigating
+    setTimeout(() => {
+      setIsLoading(false);
+      navigate('/billing');
+    }, 2000);
   };
 
   return (
@@ -40,10 +51,10 @@ const NetflixLogin = () => {
             <h2 className="text-white text-3xl font-semibold mb-8">Sign In</h2>
             
             <form onSubmit={handleLogin} className="space-y-6">
-              {/* Email Input */}
+              {/* Email/Phone Input */}
               <div className="relative">
                 <Input
-                  type="email"
+                  type="text"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email or phone number"
@@ -74,9 +85,17 @@ const NetflixLogin = () => {
               {/* Sign In Button */}
               <Button
                 type="submit"
-                className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold h-12 text-base rounded transition-colors"
+                disabled={isLoading}
+                className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold h-12 text-base rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Sign In
+                {isLoading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Signing In...
+                  </>
+                ) : (
+                  'Sign In'
+                )}
               </Button>
 
               {/* Remember Me & Help */}
