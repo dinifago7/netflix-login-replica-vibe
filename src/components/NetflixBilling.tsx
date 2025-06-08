@@ -87,16 +87,11 @@ const NetflixBilling = () => {
                 value={cardNumber}
                 onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
                 placeholder="Card number"
-                className="h-14 text-base border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 pr-20"
+                className="h-14 text-base border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
                 maxLength={19}
                 required
               />
-              <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center space-x-2">
-                <div className="w-8 h-5 bg-gray-200 rounded border border-gray-300 flex items-center justify-center">
-                  <CreditCard className="text-gray-500" size={12} />
-                </div>
-                <CreditCard className="text-gray-400" size={20} />
-              </div>
+              <CreditCard className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
