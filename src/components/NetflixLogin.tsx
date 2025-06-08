@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -28,7 +27,7 @@ const NetflixLogin = () => {
       
       {/* Header */}
       <header className="relative z-10 px-6 py-6 lg:px-12">
-        <div className="flex justify-between items-center">
+        <div className="flex justify-center items-center">
           <h1 className="text-red-600 text-3xl lg:text-4xl font-bold tracking-tight">NETFLIX</h1>
         </div>
       </header>
