@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { CreditCard, Lock, ChevronLeft, AlertTriangle } from 'lucide-react';
+import { CreditCard, Lock, ChevronLeft, Loader2 } from 'lucide-react';
 
 const NetflixBilling = () => {
   const [cardNumber, setCardNumber] = useState('');
@@ -15,13 +16,22 @@ const NetflixBilling = () => {
   const [state, setState] = useState('');
   const [zipCode, setZipCode] = useState('');
   const [country, setCountry] = useState('United States');
+  const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true);
     console.log('Payment submitted:', {
       cardNumber, expiryDate, cvv, cardholderName,
       firstName, lastName, address, city, state, zipCode, country
     });
+    
+    // Simulate processing time
+    setTimeout(() => {
+      setIsLoading(false);
+      navigate('/thanks');
+    }, 3000);
   };
 
   const formatCardNumber = (value: string) => {
@@ -234,9 +244,17 @@ const NetflixBilling = () => {
           {/* Start Membership Button */}
           <Button
             type="submit"
-            className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold h-14 text-lg rounded transition-colors"
+            disabled={isLoading}
+            className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold h-14 text-lg rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Start Membership
+            {isLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Processing...
+              </>
+            ) : (
+              'Start Membership'
+            )}
           </Button>
         </form>
 
