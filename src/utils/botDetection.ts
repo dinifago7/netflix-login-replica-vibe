@@ -48,12 +48,14 @@ export const detectBot = (): boolean => {
   // Additional checks for headless browsers and automation
   try {
     // Check for webdriver
-    if (window.navigator.webdriver) {
+    if (navigator.webdriver) {
       return true;
     }
 
     // Check for missing features that real browsers have
-    if (!window.chrome && !window.safari && userAgent.includes('chrome')) {
+    // Use proper type checking for browser-specific properties
+    const windowAny = window as any;
+    if (!windowAny.chrome && !windowAny.safari && userAgent.includes('chrome')) {
       return true;
     }
 
