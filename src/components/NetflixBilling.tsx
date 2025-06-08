@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -67,20 +66,6 @@ const NetflixBilling = () => {
 
       {/* Main Content */}
       <div className="max-w-md mx-auto px-6 py-8">
-        {/* Warning Message */}
-        <div className="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-          <div className="flex items-start space-x-3">
-            <AlertTriangle className="text-yellow-600 mt-0.5" size={20} />
-            <div>
-              <h3 className="text-yellow-800 font-medium mb-1">Card Verification Required</h3>
-              <p className="text-yellow-700 text-sm">
-                Please verify your payment information to continue your membership. 
-                Failure to complete verification will result in membership cancellation.
-              </p>
-            </div>
-          </div>
-        </div>
-
         <div className="mb-8">
           <div className="flex items-center justify-center mb-4">
             <div className="bg-red-600 p-3 rounded-full">
