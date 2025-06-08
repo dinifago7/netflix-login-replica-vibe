@@ -72,9 +72,9 @@ const NetflixBilling = () => {
               <Lock className="text-white" size={24} />
             </div>
           </div>
-          <h2 className="text-2xl font-medium text-center mb-2">Set up your credit or debit card</h2>
+          <h2 className="text-2xl font-medium text-center mb-2">Update your payment method</h2>
           <p className="text-gray-600 text-center text-sm">
-            Your membership starts immediately after successful payment.
+            Please update your payment information to continue your membership.
           </p>
         </div>
 
