@@ -1,9 +1,8 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Route, Switch } from "wouter";
 import BotProtection from "@/components/BotProtection";
 import Index from "./pages/Index";
 import Billing from "./pages/Billing";
@@ -18,15 +17,12 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BotProtection>
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/billing" element={<Billing />} />
-            <Route path="/thanks" element={<Thanks />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
+        <Switch>
+          <Route path="/" component={Index} />
+          <Route path="/billing" component={Billing} />
+          <Route path="/thanks" component={Thanks} />
+          <Route component={NotFound} />
+        </Switch>
       </BotProtection>
     </TooltipProvider>
   </QueryClientProvider>
